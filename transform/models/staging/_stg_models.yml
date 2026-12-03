@@ -35,6 +35,26 @@ models:
       - name: price_brl
         data_tests:
           - not_null
+
+
+  - name: stg_order_payments
+    description: "One row per payment part of an order. Values in BRL."
+    data_tests:
+      - unique:
+          column_name: "order_id || '-' || payment_sequential"
+    columns:
+      - name: order_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_orders')
+                field: order_id
+      - name: payment_type
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['credit_card', 'boleto', 'voucher', 'debit_card', 'not_defined']
   
 
   - name: stg_customers
