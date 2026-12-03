@@ -1,3 +1,7 @@
+# dbt build output
+transform/target/
+transform/logs/
+transform/dbt_packages/
 # Data: too large for GitHub, and not ours to republish
 data/
 
