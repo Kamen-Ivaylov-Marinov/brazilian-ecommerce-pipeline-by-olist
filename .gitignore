@@ -1,7 +1,9 @@
-# dbt build output
+# dbt build output and machine-specific files
 transform/target/
 transform/logs/
 transform/dbt_packages/
+transform/.user.yml
+
 # Data: too large for GitHub, and not ours to republish
 data/
 
