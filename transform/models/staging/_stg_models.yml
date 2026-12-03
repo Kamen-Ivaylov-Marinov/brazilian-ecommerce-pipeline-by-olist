@@ -35,3 +35,12 @@ models:
       - name: price_brl
         data_tests:
           - not_null
+  
+
+  - name: stg_customers
+    description: "One row per order's customer record. customer_unique_id identifies the person."
+    columns:
+      - name: customer_id
+        data_tests:
+          - unique
+          - not_null
